@@ -1,0 +1,66 @@
+{
+  "name": "hil-planning-vscode-extension",
+  "displayName": "HIL & Planning Extension",
+  "description": "A VS Code extension implementing Human-in-the-Loop approval workflows and intelligent task planning.",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Productivity",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:extension.requestApproval",
+    "onCommand:extension.startPlanning",
+    "onCommand:extension.pauseWorkflow",
+    "onCommand:extension.resumeWorkflow",
+    "onCommand:extension.abortWorkflow"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.requestApproval",
+        "title": "Request File Change Approval"
+      },
+      {
+        "command": "extension.startPlanning",
+        "title": "Start Task Planning"
+      },
+      {
+        "command": "extension.pauseWorkflow",
+        "title": "Pause Workflow"
+      },
+      {
+        "command": "extension.resumeWorkflow",
+        "title": "Resume Workflow"
+      },
+      {
+        "command": "extension.abortWorkflow",
+        "title": "Abort Workflow"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "taskPlanningView",
+          "name": "Task Planning",
+          "when": "true"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^4.9.0",
+    "vscode": "^1.80.0",
+    "@types/vscode": "^1.80.0"
+  }
+}

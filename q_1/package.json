@@ -1,0 +1,50 @@
+{
+  "name": "cursor-agent-langgraph",
+  "displayName": "Cursor Style Agent VS Code Extension with LangGraph",
+  "description": "A VS Code extension that adds a cursor-style agent with persistent memory capabilities, integrated with LangGraph.",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:extension.activate"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.activate",
+        "title": "Activate Cursor Agent"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "extension.activate",
+          "when": "editorTextFocus",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "webpack --mode production",
+    "compile": "webpack --mode development",
+    "watch": "webpack --watch --mode development",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^4.10.0",
+    "ts-loader": "^9.4.2",
+    "vscode": "^1.80.0",
+    "vsce": "^2.11.0"
+  },
+  "dependencies": {}
+}
